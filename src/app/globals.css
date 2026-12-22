@@ -134,39 +134,50 @@ input {
 .banner-clock {
   position: absolute;
   right: 28px;
-  bottom: 4px;
+  top: 14px;
   font-family: var(--font-pixel), monospace;
-  font-size: 28px;
-  letter-spacing: 3px;
-  color: #ddd8c278;
+  font-size: 25px;
+  letter-spacing: 1px;
+  color: #f1ead9;
   line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 8px #000;
+  pointer-events: none;
 }
-.truck-road {
+.banner-clock span {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #c4c2b6;
+}
+.rocket-flight {
   position: absolute;
-  inset: 0 155px 0 0;
+  inset: 0;
   overflow: hidden;
 }
-.art-truck {
+.art-rocket {
   position: absolute;
   width: 130px;
-  bottom: 0;
+  bottom: 5px;
   left: 0;
   padding: 0;
-  animation: truck-drive 28s linear infinite;
+  animation: rocket-fly 22s linear infinite;
   filter: drop-shadow(0 3px 3px #0006);
 }
-.art-truck:hover {
+.art-rocket:hover,
+.art-rocket:focus-visible {
   animation-play-state: paused;
 }
-.art-truck img {
+.art-rocket img {
   width: 100%;
   height: auto;
+  animation: rocket-hover 2.4s ease-in-out infinite;
 }
 .compact-banner {
   height: 105px;
 }
-.compact-banner .art-truck {
-  width: 100px;
+.compact-banner .art-rocket {
+  width: 85px;
+  bottom: 0;
 }
 .profile-header {
   position: relative;
@@ -278,7 +289,8 @@ input {
   background: var(--surface-hover);
   color: var(--text);
 }
-.theme-toggle {
+.theme-toggle,
+.sound-toggle {
   padding: 5px;
   min-width: 30px;
   min-height: 30px;
@@ -287,7 +299,8 @@ input {
   border-radius: 50%;
   color: var(--muted);
 }
-.theme-toggle:hover {
+.theme-toggle:hover,
+.sound-toggle:hover {
   background: var(--surface-hover);
   color: var(--text);
 }
@@ -329,6 +342,11 @@ input {
 }
 .sticker-linkedin {
   --sticker: #168deb;
+  color: white;
+  transform: rotate(5deg);
+}
+.sticker-x {
+  --sticker: #25272d;
   color: white;
   transform: rotate(5deg);
 }
@@ -464,34 +482,15 @@ input {
   animation: helix 5s ease-in-out infinite;
   transform-origin: center;
 }
-.cursor-pixels {
+.cursor-effects {
   pointer-events: none;
   position: fixed;
   left: 0;
   top: 0;
-  width: 36px;
-  height: 36px;
+  width: 100%;
+  height: 100%;
   z-index: 150;
-  opacity: 0;
-  transition: opacity 0.2s;
-  filter: drop-shadow(0 0 10px #4c81da);
-  display: grid;
-  grid-template-columns: repeat(3, 9px);
-  gap: 1px;
-}
-.cursor-pixels i {
-  background: #e4be3d;
-  box-shadow:
-    -9px 0 #4b65b7,
-    9px 0 #4b65b7;
-}
-.cursor-pixels i:first-child,
-.cursor-pixels i:last-child {
-  grid-column: 2;
-  background: #8396df;
-}
-.cursor-pixels i:nth-child(3) {
-  background: #fcdd53;
+  contain: strict;
 }
 .command-dialog {
   position: fixed;
@@ -791,14 +790,10 @@ input {
   padding: 0 7.5%;
   isolation: isolate;
 }
-.visual-voyagent {
-  background: #244539 url("/images/ref1.webp") center/cover;
-}
-.visual-codestage {
-  background: #080b10;
-}
+.visual-voyagent,
+.visual-codestage,
 .visual-campusone {
-  background: #101713;
+  background: radial-gradient(ellipse at 50% 100%, #1a222b, #0c1016 75%);
 }
 .project-visual:before {
   content: "";
@@ -2052,12 +2047,24 @@ input {
   opacity: 1;
   transform: translateY(0);
 }
-@keyframes truck-drive {
-  from {
-    transform: translateX(-150px);
+@keyframes rocket-fly {
+  0% {
+    transform: translate3d(-150px, 0, 0);
   }
-  to {
-    transform: translateX(calc(100vw - 150px));
+  50% {
+    transform: translate3d(calc(50vw - 75px), -15px, 0);
+  }
+  100% {
+    transform: translate3d(100vw, 0, 0);
+  }
+}
+@keyframes rocket-hover {
+  0%,
+  100% {
+    transform: rotate(30deg) translateY(0);
+  }
+  50% {
+    transform: rotate(34deg) translateY(-5px);
   }
 }
 @keyframes truck-bob {
@@ -2150,11 +2157,9 @@ input {
     font-size: 22px;
     right: 15px;
   }
-  .truck-road {
-    right: 100px;
-  }
-  .art-truck {
-    width: 110px;
+  .art-rocket {
+    width: 100px;
+    bottom: 0;
   }
   .identity-row {
     gap: 17px;
@@ -2554,9 +2559,6 @@ input {
   .next-project > span:last-child {
     display: none;
   }
-  .cursor-pixels {
-    display: none;
-  }
 }
 @media (max-width: 480px) {
   .cosmic-banner {
@@ -2580,6 +2582,17 @@ input {
   }
   .header-social {
     margin-top: 2px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .header-social > .utility-controls {
+    order: 0;
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .header-social > .social-links {
+    width: 100%;
+    justify-content: space-between;
   }
   .profile-baseline {
     flex-direction: column;
@@ -2874,10 +2887,10 @@ input {
     opacity: 1;
     transform: none;
   }
-  .cursor-pixels {
+  .cursor-effects {
     display: none;
   }
-  .art-truck {
+  .art-rocket {
     left: 55%;
   }
 }

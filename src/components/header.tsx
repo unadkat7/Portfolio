@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { ThemeToggle } from "./theme-toggle";
 import { Nebula } from "./nebula";
 import { SocialLinks } from "./social-links";
+import { LiveClock } from "./live-clock";
+import { CursorEffects } from "./cursor-effects";
 import { profile } from "@/lib/content";
 const sections = [
   "Experience",
@@ -41,25 +43,27 @@ function PixelHelix() {
 }
 export function Header() {
   const home = usePathname() === "/";
-  const [clock, setClock] = useState("--:--:--"),
-    [active, setActive] = useState("Experience"),
+  const [active, setActive] = useState("Experience"),
     [query, setQuery] = useState(""),
     [avatar, setAvatar] = useState(true),
     [cursor, setCursor] = useState(true),
+    [sound, setSound] = useState(true),
     [footerVisible, setFooterVisible] = useState(false),
     [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null),
-    trigger = useRef<HTMLButtonElement>(null),
-    spark = useRef<HTMLDivElement>(null);
+    trigger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    const update = () =>
-      setClock(
-        new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata" }),
-      );
-    update();
-    const timer = setInterval(update, 1000);
-    return () => clearInterval(timer);
+    try {
+      setSound(localStorage.getItem("jay-click-sound") !== "off");
+    } catch {}
   }, []);
+  const toggleSound = () => {
+    const next = !sound;
+    setSound(next);
+    try {
+      localStorage.setItem("jay-click-sound", next ? "on" : "off");
+    } catch {}
+  };
   useEffect(() => {
     if (!home) return;
     let frame = 0;
@@ -68,11 +72,17 @@ export function Header() {
       let current = sections[0];
       for (const section of sections) {
         const element = document.getElementById(section.toLowerCase());
-        if (element && element.getBoundingClientRect().top <= innerHeight * 0.35) current = section;
+        if (
+          element &&
+          element.getBoundingClientRect().top <= innerHeight * 0.35
+        )
+          current = section;
       }
       setActive(current);
     };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
@@ -119,40 +129,12 @@ export function Header() {
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, []);
-  useEffect(() => {
-    if (
-      !cursor ||
-      !matchMedia("(pointer: fine)").matches ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    let frame = 0;
-    const move = (e: PointerEvent) => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        if (spark.current) {
-          spark.current.style.transform = `translate3d(${e.clientX - 18}px,${e.clientY - 18}px,0)`;
-          spark.current.style.opacity = ".65";
-        }
-      });
-    };
-    const hide = () => {
-      if (spark.current) spark.current.style.opacity = "0";
-    };
-    window.addEventListener("pointermove", move, { passive: true });
-    document.addEventListener("pointerleave", hide);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("pointermove", move);
-      document.removeEventListener("pointerleave", hide);
-      hide();
-    };
-  }, [cursor]);
   const commands = [
     ...sections.map((s) => ({ label: s, href: `/#${s.toLowerCase()}` })),
     { label: "Contact", href: "/#contact" },
     { label: "Résumé", href: profile.resume },
     { label: "GitHub", href: profile.github },
+    { label: "X", href: profile.x },
   ].filter((x) => x.label.toLowerCase().includes(query.toLowerCase()));
   return (
     <>
@@ -161,26 +143,24 @@ export function Header() {
         id="top"
       >
         <Nebula />
-        <div className="truck-road">
+        <div className="rocket-flight">
           <button
-            className="art-truck"
+            className="art-rocket"
             onClick={() => setCursor(!cursor)}
-            aria-label={`${cursor ? "Disable" : "Enable"} pixel cursor effect`}
+            aria-label={`${cursor ? "Disable" : "Enable"} pixel cursor and click effects`}
             aria-pressed={cursor}
-            title="Toggle pixel cursor"
+            title="Toggle cursor and click effects"
           >
             <Image
-              src="/images/truck-art.webp"
+              src="/images/rocket-3d.png"
               alt=""
-              width={570}
-              height={328}
+              width={256}
+              height={256}
               priority
             />
           </button>
         </div>
-        <time className="banner-clock" aria-label={`India time ${clock}`}>
-          {clock}
-        </time>
+        <LiveClock />
       </div>
       {home ? (
         <header className="profile-header page-width">
@@ -217,6 +197,18 @@ export function Header() {
             <div className="header-social">
               <div className="utility-controls">
                 <button
+                  className="sound-toggle"
+                  onClick={toggleSound}
+                  data-sound-toggle
+                  aria-label={
+                    sound ? "Mute click sounds" : "Enable click sounds"
+                  }
+                  aria-pressed={sound}
+                  title={sound ? "Mute click sounds" : "Enable click sounds"}
+                >
+                  <SoundIcon enabled={sound} />
+                </button>
+                <button
                   ref={trigger}
                   className="command-trigger"
                   onClick={showMenu}
@@ -245,6 +237,16 @@ export function Header() {
             Jay Unadkat
           </Link>
           <div className="utility-controls">
+            <button
+              className="sound-toggle"
+              onClick={toggleSound}
+              data-sound-toggle
+              aria-label={sound ? "Mute click sounds" : "Enable click sounds"}
+              aria-pressed={sound}
+              title={sound ? "Mute click sounds" : "Enable click sounds"}
+            >
+              <SoundIcon enabled={sound} />
+            </button>
             <button
               ref={trigger}
               className="command-trigger"
@@ -319,13 +321,30 @@ export function Header() {
           Tab to navigate <span>esc to close</span>
         </div>
       </dialog>
-      <div ref={spark} className="cursor-pixels" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
+      <CursorEffects enabled={cursor} sound={sound} />
     </>
+  );
+}
+
+function SoundIcon({ enabled }: { enabled: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M11 4 6 8H3v8h3l5 4Z" />
+      {enabled ? (
+        <path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
+      ) : (
+        <path d="m16 9 5 6m0-6-5 6" />
+      )}
+    </svg>
   );
 }

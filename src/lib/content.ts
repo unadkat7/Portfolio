@@ -2,6 +2,7 @@ export const profile = {
   name: "Jay Unadkat",
   email: "unadkatjay10@gmail.com",
   github: "https://github.com/unadkat7",
+  x: "https://x.com/JayUnadkat5",
   linkedin: "https://www.linkedin.com/in/jay-unadkat7/",
   leetcode: "https://leetcode.com/u/JayUnadkat/",
   resume: "/Jay-Unadkat-Resume.pdf",

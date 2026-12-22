@@ -13,6 +13,12 @@ const socials: {
     detail: "@unadkat7 · Explore my repositories and source code.",
   },
   {
+    name: "x",
+    label: "X",
+    href: profile.x,
+    detail: "@JayUnadkat5",
+  },
+  {
     name: "linkedin",
     label: "LinkedIn",
     href: profile.linkedin,

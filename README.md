@@ -30,7 +30,9 @@ The production build exports the site to `out/`. Serve that folder with a static
 
 The theme defaults to dark, initializes before paint, and saves the selected preference locally. Motion respects reduced-motion settings. The nebula caps its drawing resolution and frame rate, and pauses offscreen or in background tabs. Core content and native experience disclosure remain usable without JavaScript; the command menu and notes-folder interaction need JavaScript.
 
-- `src/components/header.tsx`: profile, section index, searchable Ctrl/Cmd+K menu, local clock, and optional pixel cursor.
+- `src/components/header.tsx`: profile, section index, searchable Ctrl/Cmd+K menu, animated 3D rocket, and effect controls.
+- `src/components/live-clock.tsx`: live India time (Asia/Kolkata), labeled IST with AM/PM, refreshed on focus and tab visibility changes. Uses the visitor's device clock.
+- `src/components/cursor-effects.tsx`: blue/yellow pixel trail, expanding click ripples, and a quiet synthesized click. The speaker button saves the sound preference locally; clicking the rocket toggles visual effects. Canvas drawing stops when idle or hidden and respects reduced motion.
 - `src/components/nebula.tsx`: lightweight WebGL background with a CSS fallback; no animation library dependency.
 - `src/components/notes-folder.tsx`: interactive case-study folder.
 - `src/lib/github-activity.json`: verified GitHub activity snapshot fetched on 21 December 2026. The interface labels the snapshot date and links to current activity; it does not claim to update live.
