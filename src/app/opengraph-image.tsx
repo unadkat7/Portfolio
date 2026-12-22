@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Jay Unadkat — aspiring AI engineer and software developer";
+export const alt = "Jay Unadkat — AI engineer and software developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const dynamic = "force-static";
@@ -42,7 +42,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>AI ENGINEER.</span>
-          <span style={{ color: "#c9ef65" }}>IN THE MAKING.</span>
+          <span style={{ color: "#c9ef65" }}>SOFTWARE DEVELOPER.</span>
         </div>
         <div
           style={{

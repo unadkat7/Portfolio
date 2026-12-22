@@ -189,7 +189,7 @@ export function Header() {
             </button>
             <div className="identity">
               <h1>Jay Unadkat</h1>
-              <p>Aspiring AI Engineer & Software Developer.</p>
+              <p>AI Engineer and Software Developer.</p>
               <a className="hero-award" href="#highlights">
                 ✦ HackOut ’25 · 1st Runner-Up
               </a>

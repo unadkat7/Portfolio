@@ -20,14 +20,14 @@ const pixel = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
   title: {
-    default: "Jay Unadkat — Aspiring AI Engineer",
+    default: "Jay Unadkat — AI Engineer and Software Developer",
     template: "%s | Jay Unadkat",
   },
   description:
-    "Jay Unadkat is an aspiring AI engineer building agent workflows, retrieval systems, and backend software. Explore selected projects and engineering case studies.",
+    "Jay Unadkat is an AI engineer and software developer building agent workflows, retrieval systems, and backend software. Explore selected projects and engineering case studies.",
   authors: [{ name: "Jay Unadkat" }],
   openGraph: {
-    title: "Jay Unadkat — Aspiring AI Engineer",
+    title: "Jay Unadkat — AI Engineer and Software Developer",
     description:
       "AI engineering projects, backend systems, and the decisions behind them.",
     type: "website",

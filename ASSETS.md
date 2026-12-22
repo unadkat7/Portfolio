@@ -10,7 +10,7 @@ The portfolio was rebuilt to follow https://www.eshiv.in/ at Jay’s explicit re
 - Geist and Pixelify Sans: self-hosted font files; the adjacent OFL license files apply.
 - `project-visual.tsx`: custom architecture illustrations of Jay’s projects, not screenshots of running applications.
 - `highlights.tsx`: typographic milestone artwork, not certificates or event photographs.
-- The nebula and sticker treatments follow the visual reference. The skyline and project diagrams are code-native artwork.
+- The nebula and sticker treatments follow the visual reference. The project diagrams are code-native artwork.
 
 No photos, employment history, projects, achievements, or activity statistics belonging to the reference-site owner are presented as Jay’s.
 
