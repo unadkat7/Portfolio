@@ -152,7 +152,7 @@ export function Header() {
             title="Toggle cursor and click effects"
           >
             <Image
-              src="/images/rocket-3d.png"
+              src="/images/rocket-realistic.png"
               alt=""
               width={256}
               height={256}

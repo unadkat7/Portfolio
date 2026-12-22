@@ -32,8 +32,13 @@ export function CursorEffects({
     let trail: Point[] = [],
       waves: Point[] = [];
     let lastPoint: Point | null = null;
-    let audio: AudioContext | undefined;
-    let disposed = false;
+    const sounds = Array.from({ length: 3 }, () => {
+      const audio = new Audio("/audio/mouse-click.mp3");
+      audio.preload = "auto";
+      audio.volume = 0.4;
+      return audio;
+    });
+    let soundIndex = 0;
     let lastClick = -Infinity;
 
     const resize = () => {
@@ -177,35 +182,11 @@ export function CursorEffects({
     const playClick = () => {
       if (!soundRef.current) return;
       try {
-        audio ??= new AudioContext();
-        const play = () => {
-          if (!audio || disposed || !soundRef.current) return;
-          const oscillator = audio.createOscillator();
-          const gain = audio.createGain();
-          const now = audio.currentTime;
-          oscillator.type = "sine";
-          oscillator.frequency.setValueAtTime(900, now);
-          oscillator.frequency.exponentialRampToValueAtTime(260, now + 0.035);
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(0.055, now + 0.002);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
-          oscillator.connect(gain);
-          gain.connect(audio.destination);
-          oscillator.start(now);
-          oscillator.stop(now + 0.06);
-          oscillator.onended = () => {
-            oscillator.disconnect();
-            gain.disconnect();
-          };
-        };
-        if (audio.state === "suspended")
-          void audio
-            .resume()
-            .then(play)
-            .catch(() => {});
-        else play();
+        const audio = sounds[soundIndex++ % sounds.length];
+        audio.currentTime = 0;
+        void audio.play().catch(() => {});
       } catch {
-        /* Sound is optional when Web Audio is unavailable. */
+        /* Keep navigation usable if the browser blocks sound. */
       }
     };
     const click = (event: MouseEvent) => {
@@ -239,9 +220,12 @@ export function CursorEffects({
     reduced.addEventListener("change", clear);
     fine.addEventListener("change", clear);
     return () => {
-      disposed = true;
       clear();
-      void audio?.close().catch(() => {});
+      sounds.forEach((audio) => {
+        audio.pause();
+        audio.removeAttribute("src");
+        audio.load();
+      });
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("click", click, { capture: true });

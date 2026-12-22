@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Reveal } from "@/components/reveal";
+import { Intro } from "@/components/intro";
 import "./globals.css";
 const geist = localFont({
   src: "../../public/fonts/geist.woff2",
@@ -43,6 +44,7 @@ export const viewport: Viewport = {
 };
 
 const themeScript = `(function(){try{var t=localStorage.getItem('jay-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}})()`;
+const introScript = `(function(){if(location.pathname==='/'&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.intro='pending';setTimeout(function(){document.documentElement.dataset.intro='done';var c=document.getElementById('portfolio-content');if(c)c.inert=false},6500)}})()`;
 
 export default function RootLayout({
   children,
@@ -57,15 +59,22 @@ export default function RootLayout({
         <Script id="theme-init" strategy="beforeInteractive">
           {themeScript}
         </Script>
+        <script
+          id="intro-init"
+          dangerouslySetInnerHTML={{ __html: introScript }}
+        />
       </head>
       <body>
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        <Header />
-        {children}
-        <Footer />
-        <Reveal />
+        <Intro />
+        <div id="portfolio-content">
+          <a className="skip-link" href="#main">
+            Skip to content
+          </a>
+          <Header />
+          {children}
+          <Footer />
+          <Reveal />
+        </div>
       </body>
     </html>
   );

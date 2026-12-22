@@ -32,7 +32,8 @@ The theme defaults to dark, initializes before paint, and saves the selected pre
 
 - `src/components/header.tsx`: profile, section index, searchable Ctrl/Cmd+K menu, animated 3D rocket, and effect controls.
 - `src/components/live-clock.tsx`: live India time (Asia/Kolkata), labeled IST with AM/PM, refreshed on focus and tab visibility changes. Uses the visitor's device clock.
-- `src/components/cursor-effects.tsx`: blue/yellow pixel trail, expanding click ripples, and a quiet synthesized click. The speaker button saves the sound preference locally; clicking the rocket toggles visual effects. Canvas drawing stops when idle or hidden and respects reduced motion.
+- `src/components/cursor-effects.tsx`: blue/yellow pixel trail, expanding click ripples, and a quiet recording of a real mouse click. The speaker button saves the sound preference locally; clicking the rocket toggles visual effects. Canvas drawing stops when idle or hidden and respects reduced motion.
+- `src/components/intro.tsx`: handwritten name reveal and diagonal paper peel on fresh homepage loads. Skip intro or Escape exits immediately; reduced-motion users and direct section/case-study links bypass it. The underlying page loads normally, and a fail-open timer prevents a stuck intro if hydration fails.
 - `src/components/nebula.tsx`: lightweight WebGL background with a CSS fallback; no animation library dependency.
 - `src/components/notes-folder.tsx`: interactive case-study folder.
 - `src/lib/github-activity.json`: verified GitHub activity snapshot fetched on 21 December 2026. The interface labels the snapshot date and links to current activity; it does not claim to update live.

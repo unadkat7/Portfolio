@@ -70,8 +70,13 @@ export function Footer() {
           </div>
         </div>
         <Skyline />
-        <div className="footer-truck" aria-hidden="true">
-          <Image src="/images/truck-art.webp" alt="" width={570} height={328} />
+        <div className="footer-rocket" aria-hidden="true">
+          <Image
+            src="/images/rocket-realistic.png"
+            alt=""
+            width={512}
+            height={512}
+          />
         </div>
       </div>
       <div className="footer-bottom">
